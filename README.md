@@ -143,7 +143,9 @@ xcodegen generate     # 可选：从 project.yml 重新生成工程
 open Turtle.xcodeproj
 ```
 
-用 Xcode 直接 Run 即可（工程已配置为本地 ad-hoc 签名，无需 Apple Developer 账号）。首次启动需要登录——在登录面板里把服务器地址改成你自己的后端，默认值指向作者的开发服务器。
+用 Xcode 直接 Run 即可（工程已配置为本地 ad-hoc 签名，无需 Apple Developer 账号）。
+
+Turtle 是自托管的，客户端不内置任何服务器地址：首次启动会要求登录，在登录面板填入你自己部署的后端地址、邮箱和密码即可，地址会被记住。
 
 ### 测试
 

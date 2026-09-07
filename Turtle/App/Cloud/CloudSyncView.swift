@@ -14,7 +14,9 @@ final class CloudSyncStore {
         case failed
     }
 
-    private static let defaultServerURL = "http://114.55.72.98"
+    /// No built-in server: Turtle is self-hosted, so the address is entered at
+    /// login and remembered from there.
+    private static let defaultServerURL = ""
     private static let pendingChangesKey = "cloud.hasPendingChanges"
     private static let pendingOperatingLoopChangesKey = "cloud.hasPendingOperatingLoopChanges"
     private static let pendingTaskDeletesKey = "cloud.pendingTaskDeletes"
@@ -904,21 +906,22 @@ struct CloudSyncView: View {
                     Text("登录后，你的任务和目标才会同步到自己的账号。")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    TextField(
+                        "服务器地址",
+                        text: $store.serverURL,
+                        prompt: Text("https://your-turtle-server")
+                    )
+                    Text("填写你自己部署的 Turtle 后端地址（部署方式见 turtle-backend/README.md）。切换服务器后需要重新登录。")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     TextField("邮箱", text: $store.email)
                     SecureField("密码", text: $store.password)
                     HStack {
                         Button("登录") { Task { await store.login(register: false, context: context) } }
                         Button("注册并登录") { Task { await store.login(register: true, context: context) } }
                     }
-                    .disabled(store.email.isEmpty || store.password.isEmpty)
+                    .disabled(store.serverURL.isEmpty || store.email.isEmpty || store.password.isEmpty)
                     Text(store.status).font(.caption).foregroundStyle(.secondary)
-
-                    DisclosureGroup("高级设置") {
-                        TextField("服务器地址", text: $store.serverURL)
-                        Text("切换服务器后需要重新登录。一般情况下无需修改。")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
                 }
             }
             }
