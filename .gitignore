@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# 凭据 / 环境变量（切勿提交）
+.deploy/server-password
+turtle-backend/.env
+turtle-backend/.env.*
+!turtle-backend/.env.example
+!turtle-backend/.env.production.example
+*.pem
+*.key
+
+# Xcode / Swift 构建产物
+Turtle/build/
+Turtle/releases/
+Turtle/FocusCore/.build/
+Turtle/FocusCore/.swiftpm/
+DerivedData/
+**/xcuserdata/
+*.xcuserstate
+
+# Python
+turtle-backend/.venv/
+turtle-backend/.backend-runtime/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 本地数据库
+*.db
+*.sqlite3

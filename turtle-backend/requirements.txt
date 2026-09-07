@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlmodel>=0.0.16
+pydantic-settings>=2.2
+passlib[bcrypt]>=1.7.4
+PyJWT>=2.8
+python-multipart>=0.0.9
+mcp>=1.2
+# Postgres driver for production (local dev uses SQLite and doesn't need it):
+psycopg[binary]>=3.1

@@ -1,0 +1,648 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01E3EB86A7305681EAA8C0CB /* ValidationProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51C4762F90FA82F0951117F /* ValidationProject.swift */; };
+		0ECAAC28A41532DDD72A0B71 /* FloatingTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F3F3C2C660A0B814E2931F4 /* FloatingTimerView.swift */; };
+		157FF6A378E2F624C406CE0C /* WeekNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77BE79E3498DAFAC84326E20 /* WeekNote.swift */; };
+		17AE9095B9D5489696A8967E /* PomodoroSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AA4708B170924FB34756261 /* PomodoroSettingsView.swift */; };
+		1BEE69C37FDDC061BFD929C7 /* TaskRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCBB7DA86ECDD6362E9E40B4 /* TaskRowView.swift */; };
+		27CDD99872001449AFA00A50 /* GoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7ED7ED5C885FA508F22A413 /* GoalsView.swift */; };
+		27CF55FA57F1188050035215 /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0E04FD7159499F16BBB7DD0 /* ReviewView.swift */; };
+		29EE50865581A6E6427C377C /* FocusCore in Frameworks */ = {isa = PBXBuildFile; productRef = 52CBFDBA0633F8356BB0D3C7 /* FocusCore */; };
+		3F6F214830300B5915AD3387 /* GoalDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6490E098B28EE130C7D308D /* GoalDetailView.swift */; };
+		40841BC66CE3C11E49D29A29 /* CloudSyncView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 890FB79B243FC2AD9AF9C134 /* CloudSyncView.swift */; };
+		44F35EE045D74F163F5D33E7 /* TurtleCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B42D44D4787F57A71F2BD52 /* TurtleCalendar.swift */; };
+		4E9342F0E28B45F74FD20B10 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E447422AB64929E5241D8165 /* NotificationManager.swift */; };
+		5D0B36DF60C374AE2CC3F599 /* DailyReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDE7956DCA045602E17CF0B /* DailyReview.swift */; };
+		5FD233D866A528DBB69916A8 /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8714CFEEF490660183F86D /* MenuBarLabel.swift */; };
+		6292F4A52FAE42FA023E123B /* AppEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E267BEB10211018D38D9F9 /* AppEvent.swift */; };
+		62F5839697CCE86EF5C10CFB /* PomodoroCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA37DB9032C50A4D07B2518 /* PomodoroCard.swift */; };
+		67AD63D88EB036B90A7F6A6E /* MenuBarContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4E418D3013147DECFC1258 /* MenuBarContent.swift */; };
+		7B51201DCA84AE7D14D5B124 /* GoalPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F69AD2E96B29B40CA798DFF /* GoalPalette.swift */; };
+		8897438EAC5743CEF41231BF /* FocusTaskPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE69CF4B548ACBA2B72FFFED /* FocusTaskPicker.swift */; };
+		8E339DD7EE1AB42EEBB254A4 /* TaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9603E73429EB7461A55F525A /* TaskItem.swift */; };
+		92BBE35EE86EAA712BA0553D /* PhaseEndAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1449D57220D2D8AE0663332 /* PhaseEndAlertView.swift */; };
+		97501E8AB19F5A20348B00DB /* OperatingLoopModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79FAE5C33A344A37DBC38132 /* OperatingLoopModelTests.swift */; };
+		A1B2C3D40001TIMERABSENCE /* TimerAbsenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40002TIMERABSENCE /* TimerAbsenceTests.swift */; };
+		9CBF512490D732165B3CA970 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1853D7E0B5AF1C850F62F8E /* RootView.swift */; };
+		9EB08F54D1B666BF4BC710EF /* Hypothesis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE47105BA6152761FDA5114 /* Hypothesis.swift */; };
+		AED84B28A59023479FF3D82D /* ParkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9785F050904A50093F0BC05 /* ParkSheet.swift */; };
+		BF52DE3864FF5E5AD928A570 /* TaskEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA2309D8976C4A293723E46 /* TaskEditor.swift */; };
+		C528FCAA1C932183CA11B0BD /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23C1A0BFE47B49A683D9E2B8 /* TodayView.swift */; };
+		CA0F2637EA6CC601C8AE514A /* TimerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E9899025747C7999B84DC8 /* TimerController.swift */; };
+		DE72F485B57C2779731B5C8F /* StartClarifySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2DC4FCBCADA499BF6DD4F7 /* StartClarifySheet.swift */; };
+		E09340B339BBF2168128EFF5 /* FloatingTimerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78479A71CB1EEC08C315F73 /* FloatingTimerController.swift */; };
+		E2EB0757EED47E99C8A1D4D0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3EADEFB07D2AC018609E2BBF /* Assets.xcassets */; };
+		F45C470D519E876ED8F6EF55 /* TurtleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C480BA6E685FCC607919BDA /* TurtleApp.swift */; };
+		F91DC37EC557B69446228922 /* Goal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3353D2B7B8C3B65ED261E77E /* Goal.swift */; };
+		FF56CC8B187056BBD2436222 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C90761C5E40B6A7EBC471BD /* FocusSession.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2DB1C66A067DBA50D7ACEC02 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 24FA3342665C0F719BCB4205 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B6A69C57AD51BD0AEDC4E7BA;
+			remoteInfo = Turtle;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0BA2309D8976C4A293723E46 /* TaskEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskEditor.swift; sourceTree = "<group>"; };
+		23C1A0BFE47B49A683D9E2B8 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		3353D2B7B8C3B65ED261E77E /* Goal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Goal.swift; sourceTree = "<group>"; };
+		36FE1FD9C211AF9A12BF37BF /* TurtleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TurtleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3EADEFB07D2AC018609E2BBF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		49E267BEB10211018D38D9F9 /* AppEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEvent.swift; sourceTree = "<group>"; };
+		4AA4708B170924FB34756261 /* PomodoroSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroSettingsView.swift; sourceTree = "<group>"; };
+		4CDE7956DCA045602E17CF0B /* DailyReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyReview.swift; sourceTree = "<group>"; };
+		4F69AD2E96B29B40CA798DFF /* GoalPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalPalette.swift; sourceTree = "<group>"; };
+		53C15DAB86D25B595FF8449F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5B42D44D4787F57A71F2BD52 /* TurtleCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurtleCalendar.swift; sourceTree = "<group>"; };
+		5C90761C5E40B6A7EBC471BD /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
+		5F3F3C2C660A0B814E2931F4 /* FloatingTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingTimerView.swift; sourceTree = "<group>"; };
+		77BE79E3498DAFAC84326E20 /* WeekNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekNote.swift; sourceTree = "<group>"; };
+		79FAE5C33A344A37DBC38132 /* OperatingLoopModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperatingLoopModelTests.swift; sourceTree = "<group>"; };
+		A1B2C3D40002TIMERABSENCE /* TimerAbsenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerAbsenceTests.swift; sourceTree = "<group>"; };
+		890FB79B243FC2AD9AF9C134 /* CloudSyncView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncView.swift; sourceTree = "<group>"; };
+		8B4E418D3013147DECFC1258 /* MenuBarContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarContent.swift; sourceTree = "<group>"; };
+		8FE47105BA6152761FDA5114 /* Hypothesis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hypothesis.swift; sourceTree = "<group>"; };
+		9603E73429EB7461A55F525A /* TaskItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItem.swift; sourceTree = "<group>"; };
+		9C480BA6E685FCC607919BDA /* TurtleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurtleApp.swift; sourceTree = "<group>"; };
+		9C8714CFEEF490660183F86D /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
+		A8E6E995A48E62551BB414D0 /* Turtle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Turtle.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6490E098B28EE130C7D308D /* GoalDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailView.swift; sourceTree = "<group>"; };
+		B78479A71CB1EEC08C315F73 /* FloatingTimerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingTimerController.swift; sourceTree = "<group>"; };
+		BCBB7DA86ECDD6362E9E40B4 /* TaskRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRowView.swift; sourceTree = "<group>"; };
+		C65B3ED05379F213B6089BA3 /* FocusCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FocusCore; path = FocusCore; sourceTree = SOURCE_ROOT; };
+		CE69CF4B548ACBA2B72FFFED /* FocusTaskPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTaskPicker.swift; sourceTree = "<group>"; };
+		D1449D57220D2D8AE0663332 /* PhaseEndAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseEndAlertView.swift; sourceTree = "<group>"; };
+		D1853D7E0B5AF1C850F62F8E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		D1E9899025747C7999B84DC8 /* TimerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerController.swift; sourceTree = "<group>"; };
+		D51C4762F90FA82F0951117F /* ValidationProject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValidationProject.swift; sourceTree = "<group>"; };
+		E0E04FD7159499F16BBB7DD0 /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		E447422AB64929E5241D8165 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		EC2DC4FCBCADA499BF6DD4F7 /* StartClarifySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartClarifySheet.swift; sourceTree = "<group>"; };
+		F7ED7ED5C885FA508F22A413 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
+		F9785F050904A50093F0BC05 /* ParkSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkSheet.swift; sourceTree = "<group>"; };
+		FBA37DB9032C50A4D07B2518 /* PomodoroCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroCard.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FCD11A5B98E3E61FDCB32CC7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29EE50865581A6E6427C377C /* FocusCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		154BB75A032B67A181AA6173 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				0BA2309D8976C4A293723E46 /* TaskEditor.swift */,
+				BCBB7DA86ECDD6362E9E40B4 /* TaskRowView.swift */,
+				23C1A0BFE47B49A683D9E2B8 /* TodayView.swift */,
+			);
+			path = Today;
+			sourceTree = "<group>";
+		};
+		1FF4C289A30E51A0BFF701D7 /* Pomodoro */ = {
+			isa = PBXGroup;
+			children = (
+				CE69CF4B548ACBA2B72FFFED /* FocusTaskPicker.swift */,
+				E447422AB64929E5241D8165 /* NotificationManager.swift */,
+				F9785F050904A50093F0BC05 /* ParkSheet.swift */,
+				D1449D57220D2D8AE0663332 /* PhaseEndAlertView.swift */,
+				FBA37DB9032C50A4D07B2518 /* PomodoroCard.swift */,
+				4AA4708B170924FB34756261 /* PomodoroSettingsView.swift */,
+				EC2DC4FCBCADA499BF6DD4F7 /* StartClarifySheet.swift */,
+				D1E9899025747C7999B84DC8 /* TimerController.swift */,
+			);
+			path = Pomodoro;
+			sourceTree = "<group>";
+		};
+		3AD304587E2C8BE0AAF6C696 /* Cloud */ = {
+			isa = PBXGroup;
+			children = (
+				890FB79B243FC2AD9AF9C134 /* CloudSyncView.swift */,
+			);
+			path = Cloud;
+			sourceTree = "<group>";
+		};
+		4CCB4370E45AE20CE7E80EC8 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				49E267BEB10211018D38D9F9 /* AppEvent.swift */,
+				4CDE7956DCA045602E17CF0B /* DailyReview.swift */,
+				5C90761C5E40B6A7EBC471BD /* FocusSession.swift */,
+				3353D2B7B8C3B65ED261E77E /* Goal.swift */,
+				8FE47105BA6152761FDA5114 /* Hypothesis.swift */,
+				9603E73429EB7461A55F525A /* TaskItem.swift */,
+				5B42D44D4787F57A71F2BD52 /* TurtleCalendar.swift */,
+				D51C4762F90FA82F0951117F /* ValidationProject.swift */,
+				77BE79E3498DAFAC84326E20 /* WeekNote.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		72788470E3EB2775B2887210 /* Floating */ = {
+			isa = PBXGroup;
+			children = (
+				B78479A71CB1EEC08C315F73 /* FloatingTimerController.swift */,
+				5F3F3C2C660A0B814E2931F4 /* FloatingTimerView.swift */,
+			);
+			path = Floating;
+			sourceTree = "<group>";
+		};
+		733109FF9BA1019EBF2A8C41 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				C65B3ED05379F213B6089BA3 /* FocusCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		7544D41AD095178E9344CC71 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				79FAE5C33A344A37DBC38132 /* OperatingLoopModelTests.swift */,
+				A1B2C3D40002TIMERABSENCE /* TimerAbsenceTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		8DA93E905AB5FB9910D3B6AE /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				8B4E418D3013147DECFC1258 /* MenuBarContent.swift */,
+				9C8714CFEEF490660183F86D /* MenuBarLabel.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		98EEECE25D4C48E7EFFE4A39 /* Goals */ = {
+			isa = PBXGroup;
+			children = (
+				B6490E098B28EE130C7D308D /* GoalDetailView.swift */,
+				4F69AD2E96B29B40CA798DFF /* GoalPalette.swift */,
+				F7ED7ED5C885FA508F22A413 /* GoalsView.swift */,
+			);
+			path = Goals;
+			sourceTree = "<group>";
+		};
+		A08BE932B8011574EBCC719C /* Review */ = {
+			isa = PBXGroup;
+			children = (
+				E0E04FD7159499F16BBB7DD0 /* ReviewView.swift */,
+			);
+			path = Review;
+			sourceTree = "<group>";
+		};
+		B988A1B672D0013C14331BBE /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3AD304587E2C8BE0AAF6C696 /* Cloud */,
+				72788470E3EB2775B2887210 /* Floating */,
+				98EEECE25D4C48E7EFFE4A39 /* Goals */,
+				8DA93E905AB5FB9910D3B6AE /* MenuBar */,
+				4CCB4370E45AE20CE7E80EC8 /* Models */,
+				1FF4C289A30E51A0BFF701D7 /* Pomodoro */,
+				A08BE932B8011574EBCC719C /* Review */,
+				154BB75A032B67A181AA6173 /* Today */,
+				3EADEFB07D2AC018609E2BBF /* Assets.xcassets */,
+				53C15DAB86D25B595FF8449F /* Info.plist */,
+				D1853D7E0B5AF1C850F62F8E /* RootView.swift */,
+				9C480BA6E685FCC607919BDA /* TurtleApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CD5BB45748E4C05FB997D1E8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A8E6E995A48E62551BB414D0 /* Turtle.app */,
+				36FE1FD9C211AF9A12BF37BF /* TurtleTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DDA8F4D94B51117E7ED216C1 = {
+			isa = PBXGroup;
+			children = (
+				B988A1B672D0013C14331BBE /* App */,
+				733109FF9BA1019EBF2A8C41 /* Packages */,
+				7544D41AD095178E9344CC71 /* Tests */,
+				CD5BB45748E4C05FB997D1E8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B6A69C57AD51BD0AEDC4E7BA /* Turtle */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 46441FFCECBF909C15F61228 /* Build configuration list for PBXNativeTarget "Turtle" */;
+			buildPhases = (
+				366D7DA8BD8252401CBF2E53 /* Sources */,
+				0251DA7263A096B68C298FE8 /* Resources */,
+				FCD11A5B98E3E61FDCB32CC7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Turtle;
+			packageProductDependencies = (
+				52CBFDBA0633F8356BB0D3C7 /* FocusCore */,
+			);
+			productName = Turtle;
+			productReference = A8E6E995A48E62551BB414D0 /* Turtle.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F48F05F6A49E5542A94CEDBB /* TurtleTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 95799E79F9A967997CA035F1 /* Build configuration list for PBXNativeTarget "TurtleTests" */;
+			buildPhases = (
+				0D671D84AA61D54388BC3459 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A53CCAD16EFF1859B4C13110 /* PBXTargetDependency */,
+			);
+			name = TurtleTests;
+			packageProductDependencies = (
+			);
+			productName = TurtleTests;
+			productReference = 36FE1FD9C211AF9A12BF37BF /* TurtleTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		24FA3342665C0F719BCB4205 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					B6A69C57AD51BD0AEDC4E7BA = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = E5A01420737690F40A45CF94 /* Build configuration list for PBXProject "Turtle" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DDA8F4D94B51117E7ED216C1;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C835F478065FBF3B5B208D09 /* XCLocalSwiftPackageReference "FocusCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CD5BB45748E4C05FB997D1E8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B6A69C57AD51BD0AEDC4E7BA /* Turtle */,
+				F48F05F6A49E5542A94CEDBB /* TurtleTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0251DA7263A096B68C298FE8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2EB0757EED47E99C8A1D4D0 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0D671D84AA61D54388BC3459 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97501E8AB19F5A20348B00DB /* OperatingLoopModelTests.swift in Sources */,
+				A1B2C3D40001TIMERABSENCE /* TimerAbsenceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		366D7DA8BD8252401CBF2E53 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6292F4A52FAE42FA023E123B /* AppEvent.swift in Sources */,
+				40841BC66CE3C11E49D29A29 /* CloudSyncView.swift in Sources */,
+				5D0B36DF60C374AE2CC3F599 /* DailyReview.swift in Sources */,
+				E09340B339BBF2168128EFF5 /* FloatingTimerController.swift in Sources */,
+				0ECAAC28A41532DDD72A0B71 /* FloatingTimerView.swift in Sources */,
+				FF56CC8B187056BBD2436222 /* FocusSession.swift in Sources */,
+				8897438EAC5743CEF41231BF /* FocusTaskPicker.swift in Sources */,
+				F91DC37EC557B69446228922 /* Goal.swift in Sources */,
+				3F6F214830300B5915AD3387 /* GoalDetailView.swift in Sources */,
+				7B51201DCA84AE7D14D5B124 /* GoalPalette.swift in Sources */,
+				27CDD99872001449AFA00A50 /* GoalsView.swift in Sources */,
+				9EB08F54D1B666BF4BC710EF /* Hypothesis.swift in Sources */,
+				67AD63D88EB036B90A7F6A6E /* MenuBarContent.swift in Sources */,
+				5FD233D866A528DBB69916A8 /* MenuBarLabel.swift in Sources */,
+				4E9342F0E28B45F74FD20B10 /* NotificationManager.swift in Sources */,
+				AED84B28A59023479FF3D82D /* ParkSheet.swift in Sources */,
+				92BBE35EE86EAA712BA0553D /* PhaseEndAlertView.swift in Sources */,
+				62F5839697CCE86EF5C10CFB /* PomodoroCard.swift in Sources */,
+				17AE9095B9D5489696A8967E /* PomodoroSettingsView.swift in Sources */,
+				27CF55FA57F1188050035215 /* ReviewView.swift in Sources */,
+				9CBF512490D732165B3CA970 /* RootView.swift in Sources */,
+				DE72F485B57C2779731B5C8F /* StartClarifySheet.swift in Sources */,
+				BF52DE3864FF5E5AD928A570 /* TaskEditor.swift in Sources */,
+				8E339DD7EE1AB42EEBB254A4 /* TaskItem.swift in Sources */,
+				1BEE69C37FDDC061BFD929C7 /* TaskRowView.swift in Sources */,
+				CA0F2637EA6CC601C8AE514A /* TimerController.swift in Sources */,
+				C528FCAA1C932183CA11B0BD /* TodayView.swift in Sources */,
+				F45C470D519E876ED8F6EF55 /* TurtleApp.swift in Sources */,
+				44F35EE045D74F163F5D33E7 /* TurtleCalendar.swift in Sources */,
+				01E3EB86A7305681EAA8C0CB /* ValidationProject.swift in Sources */,
+				157FF6A378E2F624C406CE0C /* WeekNote.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A53CCAD16EFF1859B4C13110 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B6A69C57AD51BD0AEDC4E7BA /* Turtle */;
+			targetProxy = 2DB1C66A067DBA50D7ACEC02 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		05003A4E4752ACD892310CB1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 6;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.3.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.turtle.app;
+				PRODUCT_NAME = Turtle;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		18513DB8E175F6EB74524B7F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 6;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.3.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.turtle.app;
+				PRODUCT_NAME = Turtle;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1EFB1D6E79C9A1D404075DFD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8066BC634E133F5F298842DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.turtle.app.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Turtle.app/Contents/MacOS/Turtle";
+			};
+			name = Debug;
+		};
+		8E07ECE5CEC13EE2F76DF447 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E9D78FDFC042580CD4E61000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.turtle.app.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Turtle.app/Contents/MacOS/Turtle";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		46441FFCECBF909C15F61228 /* Build configuration list for PBXNativeTarget "Turtle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18513DB8E175F6EB74524B7F /* Debug */,
+				05003A4E4752ACD892310CB1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		95799E79F9A967997CA035F1 /* Build configuration list for PBXNativeTarget "TurtleTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8066BC634E133F5F298842DF /* Debug */,
+				E9D78FDFC042580CD4E61000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E5A01420737690F40A45CF94 /* Build configuration list for PBXProject "Turtle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1EFB1D6E79C9A1D404075DFD /* Debug */,
+				8E07ECE5CEC13EE2F76DF447 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C835F478065FBF3B5B208D09 /* XCLocalSwiftPackageReference "FocusCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = FocusCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		52CBFDBA0633F8356BB0D3C7 /* FocusCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FocusCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 24FA3342665C0F719BCB4205 /* Project object */;
+}
