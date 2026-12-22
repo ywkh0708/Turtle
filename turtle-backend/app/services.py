@@ -72,6 +72,12 @@ def _utc_naive(value):
     return parsed
 
 
+def _ids_match(left: Optional[str], right: Optional[str]) -> bool:
+    if not left or not right:
+        return False
+    return left in _id_variants(right) or right in _id_variants(left)
+
+
 def get_day_tasks(session: Session, user_id: str, day: date) -> List[models.Task]:
     stmt = (
         select(models.Task)
@@ -84,6 +90,48 @@ def get_day_tasks(session: Session, user_id: str, day: date) -> List[models.Task
         .order_by(models.Task.order)
     )
     return list(session.exec(stmt).all())
+
+
+def get_carried_over_tasks(session: Session, user_id: str, day: date) -> List[models.Task]:
+    """Unfinished top-level tasks planned before `day`.
+
+    The Mac client shows these in a "继续中" bucket without rewriting
+    `planned_date`, so a day query that only matches `planned_date == day`
+    would hide parents an agent still needs in order to add subtasks.
+    """
+    stmt = (
+        select(models.Task)
+        .where(
+            models.Task.user_id == user_id,
+            models.Task.parent_id == None,  # noqa: E711
+            models.Task.is_abandoned == False,  # noqa: E712
+            models.Task.is_done == False,  # noqa: E712
+            models.Task.is_parked == False,  # noqa: E712
+            models.Task.planned_date != None,  # noqa: E711
+            models.Task.planned_date < day,
+        )
+        .order_by(models.Task.planned_date, models.Task.order)
+    )
+    return list(session.exec(stmt).all())
+
+
+def get_task_subtasks(session: Session, user_id: str, parent: models.Task) -> List[models.Task]:
+    stmt = (
+        select(models.Task)
+        .where(
+            models.Task.user_id == user_id,
+            models.Task.parent_id.in_(_id_variants(parent.id)),
+            models.Task.is_abandoned == False,  # noqa: E712
+        )
+        .order_by(models.Task.order, models.Task.created_at)
+    )
+    return list(session.exec(stmt).all())
+
+
+def public_task_tree(session: Session, user_id: str, task: models.Task) -> dict:
+    payload = public(task)
+    payload["subtasks"] = [public(child) for child in get_task_subtasks(session, user_id, task)]
+    return payload
 
 
 def get_day_sessions(session: Session, user_id: str, day: date) -> List[models.FocusSession]:
@@ -223,13 +271,65 @@ def get_recent_tasks(session: Session, user_id: str, limit: int = 20) -> List[mo
     return list(session.exec(stmt).all())
 
 
+def _parent_chain_contains(
+    session: Session, user_id: str, start: models.Task, task_id: str
+) -> bool:
+    seen = set()
+    current: Optional[models.Task] = start
+    while current is not None:
+        if _ids_match(current.id, task_id) or current.id in seen:
+            return True
+        seen.add(current.id)
+        if not current.parent_id:
+            return False
+        current = get_task(session, user_id, current.parent_id)
+    return False
+
+
+def _resolve_parent_task(
+    session: Session, user_id: str, parent_id: str, task: models.Task
+) -> models.Task:
+    parent = get_task(session, user_id, parent_id)
+    if parent is None or parent.is_abandoned:
+        raise ValueError("Parent task not found")
+    if _ids_match(parent.id, task.id):
+        raise ValueError("A task cannot be its own parent")
+    if parent.parent_id:
+        raise ValueError("Parent must be a top-level task")
+    if _parent_chain_contains(session, user_id, parent, task.id):
+        raise ValueError("Parent relationship would create a cycle")
+    if get_task_subtasks(session, user_id, task):
+        raise ValueError("A task with subtasks cannot become a subtask")
+    return parent
+
+
 def upsert_task(session: Session, user_id: str, data: dict) -> models.Task:
     task = None
     if data.get("id"):
         task = get_task(session, user_id, data["id"])
+    creating = task is None
     if task is None:
         # Clients own UUIDs so a local record keeps the same identity after sync.
         task = models.Task(id=data["id"], user_id=user_id) if data.get("id") else models.Task(user_id=user_id)
+
+    if "parent_id" in data:
+        raw_parent_id = data.get("parent_id")
+        if raw_parent_id:
+            parent = _resolve_parent_task(session, user_id, raw_parent_id, task)
+            data = {**data, "parent_id": parent.id}
+            # New subtasks follow the Mac client: inherit the parent's day and
+            # project/goal unless the caller set those fields explicitly.
+            if creating:
+                if data.get("planned_date") in (None, "") and parent.planned_date is not None:
+                    data = {**data, "planned_date": parent.planned_date}
+                if not data.get("project_id") and parent.project_id:
+                    data = {**data, "project_id": parent.project_id}
+                if not data.get("goal_id") and parent.goal_id:
+                    data = {**data, "goal_id": parent.goal_id}
+                if "order" not in data:
+                    data = {**data, "order": len(get_task_subtasks(session, user_id, parent))}
+        else:
+            data = {**data, "parent_id": None}
 
     if data.get("project_id"):
         project = get_validation_project(session, user_id, data["project_id"])
@@ -250,14 +350,6 @@ def upsert_task(session: Session, user_id: str, data: dict) -> models.Task:
         if goal is None:
             raise ValueError("Goal not found")
         data = {**data, "goal_id": goal.id}
-
-    if data.get("parent_id"):
-        parent = _get_owned_by_flexible_id(
-            session, models.Task, data["parent_id"], user_id
-        )
-        if parent is None:
-            raise ValueError("Parent task not found")
-        data = {**data, "parent_id": parent.id}
 
     allowed = {
         "title", "note", "deliverable", "is_done", "planned_date", "time_slot",
@@ -424,7 +516,6 @@ def _delete_validation_project(
     ).all()
     for task in tasks:
         task.project_id = None
-        task.goal_id = None
         session.add(task)
     updates = session.exec(
         select(models.ProjectUpdate).where(

@@ -152,6 +152,7 @@ Turtle 是自托管的，客户端不内置任何服务器地址：首次启动�
 ```bash
 swift test --package-path Turtle/FocusCore   # 番茄钟引擎（仅需命令行工具）
 cd turtle-backend && python smoke_test.py    # 后端冒烟测试（进程内，无需先起服务）
+cd turtle-backend && python test_parent_tasks.py  # 子任务 / parent_id 集成测试
 ```
 
 客户端测试（`Turtle/Tests`）在 Xcode 里按 ⌘U 运行。仓库未提交 xcscheme，首次打开工程时由 Xcode 自动生成。

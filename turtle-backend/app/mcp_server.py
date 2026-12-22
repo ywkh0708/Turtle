@@ -67,13 +67,24 @@ class MCPAuthMiddleware:
 
 @mcp.tool()
 def get_day(day: str) -> dict:
-    """Return a day's top-level tasks and focus sessions. `day` is YYYY-MM-DD."""
+    """Return a day's top-level tasks and focus sessions. `day` is YYYY-MM-DD.
+
+    Each task includes a nested `subtasks` list. `carried_over` holds unfinished
+    top-level tasks planned before `day`, matching the Mac client's 继续中 bucket
+    so an agent can still find a parent that rolled forward.
+    """
     d = date.fromisoformat(day)
     uid = _uid()
     with Session(engine) as s:
         return {
             "date": day,
-            "tasks": [services.public(t) for t in services.get_day_tasks(s, uid, d)],
+            "tasks": [
+                services.public_task_tree(s, uid, t) for t in services.get_day_tasks(s, uid, d)
+            ],
+            "carried_over": [
+                services.public_task_tree(s, uid, t)
+                for t in services.get_carried_over_tasks(s, uid, d)
+            ],
             "focus_sessions": [services.public(x) for x in services.get_day_sessions(s, uid, d)],
         }
 
@@ -219,10 +230,16 @@ def get_recent_events(limit: int = 20) -> list:
 
 @mcp.tool()
 def get_recent_tasks(limit: int = 20) -> list:
-    """Most recently created active tasks, independent of planned date."""
+    """Most recently created active tasks, independent of planned date.
+
+    Includes both top-level tasks and subtasks. Use `parent_id` to see nesting.
+    """
     uid = _uid()
     with Session(engine) as s:
         return [services.public(t) for t in services.get_recent_tasks(s, uid, limit)]
+
+
+_DETACH_PARENT_VALUES = {"null", "none", "nil"}
 
 
 @mcp.tool()
@@ -235,8 +252,15 @@ def upsert_task(
     goal_id: str = "",
     task_id: str = "",
     project_id: str = "",
+    parent_id: str = "",
 ) -> dict:
-    """Create or update a task (for planning). Pass task_id to update. planned_date is YYYY-MM-DD."""
+    """Create or update a task (for planning). Pass task_id to update. planned_date is YYYY-MM-DD.
+
+    Pass parent_id to create a subtask or reparent an existing top-level task.
+    Omit parent_id (or leave it empty) to keep the current parent on update.
+    Pass parent_id="null" to detach a subtask back to a top-level task.
+    Turtle supports one level of subtasks: the parent must itself be top-level.
+    """
     data = {
         "title": title,
         "deliverable": deliverable,
@@ -251,9 +275,15 @@ def upsert_task(
         data["id"] = task_id
     if project_id:
         data["project_id"] = project_id
+    parent_id = (parent_id or "").strip()
+    if parent_id:
+        data["parent_id"] = None if parent_id.lower() in _DETACH_PARENT_VALUES else parent_id
     uid = _uid()
     with Session(engine) as s:
-        return services.public(services.upsert_task(s, uid, data))
+        task = services.upsert_task(s, uid, data)
+        if task.parent_id:
+            return services.public(task)
+        return services.public_task_tree(s, uid, task)
 
 
 @mcp.tool()
