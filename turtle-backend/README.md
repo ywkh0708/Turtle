@@ -33,6 +33,11 @@ Tools include `get_day`, `get_recent_tasks`, `get_week_focus`, `list_goals`,
 Together they support **daily review + next-day planning** and the
 goal → hypothesis → validation project → action feedback loop.
 
+`upsert_task` accepts optional `parent_id` to create a subtask or reparent an
+existing top-level task. Omit `parent_id` on update to keep the current parent;
+pass `parent_id="null"` to detach a subtask. `get_day` nests each parent's
+`subtasks` and also returns unfinished earlier tasks in `carried_over`.
+
 The Mac client writes through to this API automatically. SwiftData is retained
 as an offline cache; pending changes and deletes retry after connectivity
 returns, and the client refreshes server state in the background.
